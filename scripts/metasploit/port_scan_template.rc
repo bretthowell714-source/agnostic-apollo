@@ -1,0 +1,23 @@
+# Metasploit Resource Script - Port Scanning Template
+# Usage: msfconsole -r port_scan_template.rc
+#
+# FILL IN THE FOLLOWING PLACEHOLDERS:
+# {{RHOSTS}} - Target IP address or range (e.g., 192.168.1.1, 192.168.1.0/24)
+# {{PORTS}} - Port range to scan (e.g., 1-1000, 80,443,8080)
+# {{THREADS}} - Number of threads (e.g., 10, 50)
+
+use auxiliary/scanner/portscan/tcp
+set RHOSTS {{RHOSTS}}
+set PORTS {{PORTS}}
+set THREADS {{THREADS}}
+set VERBOSE true
+
+# Run the scan
+run
+
+# Alternative: Use SYN scan (faster, requires root)
+# use auxiliary/scanner/portscan/syn
+# set RHOSTS {{RHOSTS}}
+# set PORTS {{PORTS}}
+# set THREADS {{THREADS}}
+# run
